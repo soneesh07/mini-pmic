@@ -1,0 +1,13 @@
+* two stage op-amp v2, wider input pair and tail
+.subckt opamp inp inn out vdd ib
+XM1 n1   inn tail 0   sky130_fd_pr__nfet_01v8_lvt L=0.5 W=5 m=4
+XM2 o1   inp tail 0   sky130_fd_pr__nfet_01v8_lvt L=0.5 W=5 m=4
+XM3 n1   n1  vdd  vdd sky130_fd_pr__pfet_01v8     L=0.5 W=5 m=1
+XM4 o1   n1  vdd  vdd sky130_fd_pr__pfet_01v8     L=0.5 W=5 m=1
+XM5 tail ib  0    0   sky130_fd_pr__nfet_01v8     L=0.5 W=3 m=4
+XM6 out  o1  vdd  vdd sky130_fd_pr__pfet_01v8     L=0.5 W=5 m=10
+XM7 out  ib  0    0   sky130_fd_pr__nfet_01v8     L=0.5 W=3 m=20
+XM8 ib   ib  0    0   sky130_fd_pr__nfet_01v8     L=0.5 W=3 m=2
+Rz o1 nz 3k
+Cc nz out 1.5p
+.ends

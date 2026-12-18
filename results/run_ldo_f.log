@@ -1,0 +1,6 @@
+F tt 27 noload=1.51632 full=1.50015 loadreg_mV_per_mA=1.617
+F tt 27 vdd1.6=1.49424 gate=0.496937 vdd1.7=1.49929 vdd2.0=1.50101 linereg_mV_per_V=5.73333
+F ss -40 noload=1.51147 full=1.49834 loadreg_mV_per_mA=1.313
+F ss -40 vdd1.6=1.46976 gate=0.336013 vdd1.7=1.49716 vdd2.0=1.49931 linereg_mV_per_V=7.16667
+F ss 125 noload=1.51949 full=1.49904 loadreg_mV_per_mA=2.045
+F ss 125 vdd1.6=1.48956 gate=0.545765 vdd1.7=1.49766 vdd2.0=1.50001 linereg_mV_per_V=7.83333

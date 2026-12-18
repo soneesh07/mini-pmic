@@ -1,0 +1,8 @@
+.subckt amp1 inp inn out vdd ib
+XM1 n1   inn tail 0   sky130_fd_pr__nfet_01v8_lvt L=0.5 W=80 nf=16
+XM2 out  inp tail 0   sky130_fd_pr__nfet_01v8_lvt L=0.5 W=80 nf=16
+XM3 n1   n1  vdd  vdd sky130_fd_pr__pfet_01v8     L=0.5 W=20 nf=4
+XM4 out  n1  vdd  vdd sky130_fd_pr__pfet_01v8     L=0.5 W=20 nf=4
+XM5 tail ib  0    0   sky130_fd_pr__nfet_01v8     L=0.5 W=3  m=4
+XM8 ib   ib  0    0   sky130_fd_pr__nfet_01v8     L=0.5 W=3  m=2
+.ends

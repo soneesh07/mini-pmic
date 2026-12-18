@@ -1,0 +1,28 @@
+* LDO pass PMOS sizing, gate pulled down to 0.2 V (order is d g s b)
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice CORNER
+.temp TEMP
+
+Vg g 0 0.2
+Vhi s1 0 1.6
+Vlo s2 0 1.7
+
+* output held at 1.5 V, so dropout is 100 mV (s1) and 200 mV (s2)
+Vd1 d1 0 1.5
+Vd2 d2 0 1.5
+Vd3 d3 0 1.5
+Vd4 d4 0 1.5
+
+XM1 d1 g s1 s1 sky130_fd_pr__pfet_01v8 L=0.15 W=5
+XM2 d2 g s2 s2 sky130_fd_pr__pfet_01v8 L=0.15 W=5
+XM3 d3 g s1 s1 sky130_fd_pr__pfet_01v8 L=0.5  W=5
+XM4 d4 g s2 s2 sky130_fd_pr__pfet_01v8 L=0.5  W=5
+
+.control
+op
+let a = 0.01/i(Vd1)
+let b = 0.01/i(Vd2)
+let c = 0.01/i(Vd3)
+let d = 0.01/i(Vd4)
+echo "UNITS CORNER TEMP  L0.15: 100mV=$&a 200mV=$&b  L0.5: 100mV=$&c 200mV=$&d"
+.endc
+.end

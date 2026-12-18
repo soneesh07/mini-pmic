@@ -1,0 +1,26 @@
+* NMOS I-V sweep, standard vs low Vt (SKY130, tt corner)
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+Vg  g  0 0.9
+Vd1 d1 0 0.9
+Vd2 d2 0 0.9
+
+* W and L are in um
+XM1 d1 g 0 0 sky130_fd_pr__nfet_01v8     L=0.5 W=5 nf=1
+XM2 d2 g 0 0 sky130_fd_pr__nfet_01v8_lvt L=0.5 W=5 nf=1
+
+.control
+* Id vs Vgs at Vds = 0.9 V
+dc Vg 0 1.8 0.01
+let id_std = -i(Vd1)
+let id_lvt = -i(Vd2)
+meas dc vth_std when id_std=1u
+meas dc vth_lvt when id_lvt=1u
+plot id_std id_lvt title 'Id vs Vgs'
+
+* Id vs Vds at Vgs = 0.9 V (standard device)
+dc Vd1 0 1.8 0.01
+let id_out = -i(Vd1)
+plot id_out title 'Id vs Vds'
+.endc
+.end

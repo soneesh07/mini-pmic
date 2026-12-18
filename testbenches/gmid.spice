@@ -1,0 +1,39 @@
+* gm/Id curves: NMOS std, NMOS lvt, PMOS (tt corner)
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+Vg  g  0 0.9
+Vd1 d1 0 0.9
+Vd2 d2 0 0.9
+
+* PMOS has source at 0 V, so gate and drain go negative
+Epg gp 0 g 0 -1
+Vd3 d3 0 -0.9
+
+XM1 d1 g  0 0 sky130_fd_pr__nfet_01v8     L=0.5 W=5 nf=1
+XM2 d2 g  0 0 sky130_fd_pr__nfet_01v8_lvt L=0.5 W=5 nf=1
+XM3 d3 gp 0 0 sky130_fd_pr__pfet_01v8     L=0.5 W=5 nf=1
+
+.control
+dc Vg 0 1.8 0.005
+
+let id_std = -i(Vd1)
+let id_lvt = -i(Vd2)
+let id_p = i(Vd3)
+
+let gmid_std = deriv(id_std)/id_std
+let gmid_lvt = deriv(id_lvt)/id_lvt
+let gmid_p = deriv(id_p)/id_p
+
+* current density in A per um of width
+let idw_std = id_std/5
+let idw_lvt = id_lvt/5
+let idw_p = id_p/5
+
+plot gmid_std gmid_lvt gmid_p xlimit 0.2 1.6 title 'gm/Id vs Vgs'
+plot idw_std vs gmid_std ylog xlimit 3 28 title 'Id/W vs gm/Id (NMOS std)'
+plot idw_lvt vs gmid_lvt ylog xlimit 3 28 title 'Id/W vs gm/Id (NMOS lvt)'
+plot idw_p vs gmid_p ylog xlimit 3 28 title 'Id/W vs gm/Id (PMOS)'
+
+wrdata gmid.txt gmid_std idw_std gmid_lvt idw_lvt gmid_p idw_p
+.endc
+.end

@@ -1,0 +1,16 @@
+TEMP tt vref=1.22081 ppm=17.8223
+SUPPLY tt vref1.6=1.21967 vref2.0=1.22154 mV_per_V=4.655
+START tt temp=-40 peak=1.23062 low=1.21734 high=1.21734
+START tt temp=27 peak=1.23709 low=1.22084 high=1.22084
+START tt temp=125 peak=1.25379 low=1.21839 high=1.21839
+TEMP ss vref=1.22441 ppm=28.4665
+SUPPLY ss vref1.6=1.22327 vref2.0=1.22518 mV_per_V=4.7725
+START ss temp=-40 peak=1.23285 low=1.21946 high=1.21946
+START ss temp=27 peak=1.2408 low=1.22448 high=1.22448
+START ss temp=125 peak=1.2531 low=1.22422 high=1.22422
+TEMP ff vref=1.21648 ppm=20.88
+SUPPLY ff vref1.6=1.21531 vref2.0=1.2172 mV_per_V=4.71
+START ff temp=-40 peak=1.22728 low=1.21412 high=1.21412
+START ff temp=27 peak=1.23263 low=1.21647 high=1.21647
+START ff temp=125 peak=1.25034 low=1.21229 high=1.21229
+saved bg_temp.png, bg_supply.png, bg_startup.png

@@ -1,0 +1,45 @@
+* LDO DC test with single stage error amp (option F)
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice CORNER
+.include amp1.spice
+.temp TEMP
+
+Vdd vdd 0 1.8
+Ib  vdd ib 8u
+Vref vref 0 0.9
+
+* single stage amp: inp = reference, inn = feedback
+X1 vref fb gate vdd ib amp1
+
+XP vout gate vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=5 m=200
+R1 vout fb 60k
+R2 fb 0 90k
+Iload vout 0 1m
+
+.nodeset v(vout)=1.5 v(fb)=0.9
+
+.control
+* load regulation at 1.8 V
+alter Iload dc = 0
+op
+set v0 = $&v(vout)
+alter Iload dc = 10m
+op
+set v10 = $&v(vout)
+let loadreg = ($v0 - $v10)/10*1000
+echo "F CORNER TEMP noload=$v0 full=$v10 loadreg_mV_per_mA=$&loadreg"
+
+* dropout at 10 mA: supply 1.6 and 1.7 V
+alter Vdd dc = 1.6
+op
+set v16 = $&v(vout)
+set g16 = $&v(gate)
+alter Vdd dc = 1.7
+op
+set v17 = $&v(vout)
+alter Vdd dc = 2.0
+op
+set v20 = $&v(vout)
+let linereg = ($v20 - $v17)/0.3*1000
+echo "F CORNER TEMP vdd1.6=$v16 gate=$g16 vdd1.7=$v17 vdd2.0=$v20 linereg_mV_per_V=$&linereg"
+.endc
+.end

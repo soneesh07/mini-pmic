@@ -1,0 +1,17 @@
+* Vbe of SKY130 PNP vs temperature at three currents
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+I1 0 e1 1u
+I2 0 e2 5u
+I3 0 e3 10u
+
+* diode connected: collector and base to ground (order is c b e)
+XQ1 0 0 e1 sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ2 0 0 e2 sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ3 0 0 e3 sky130_fd_pr__pnp_05v5_W3p40L3p40
+
+.control
+dc temp -40 125 15
+print v(e1) v(e2) v(e3)
+.endc
+.end

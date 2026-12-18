@@ -1,0 +1,21 @@
+* op-amp variant offset Monte Carlo
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.param mc_mm_switch=1
+.include opamp_var.spice
+
+Vdd vdd 0 1.8
+Ib  vdd ib 8u
+Vin inp 0 0.75
+X1 inp out out vdd ib opamp
+CL out 0 5p
+
+.control
+let n = 0
+dowhile n < 100
+  op
+  echo "$&v(out)" >> OUTFILE
+  reset
+  let n = n + 1
+end
+.endc
+.end

@@ -1,0 +1,17 @@
+* bode data
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include opamp.spice
+Vdd vdd 0 1.8
+Ib  vdd ib 8u
+Vin inp 0 dc 0.75 ac 1
+Lfb out inn 1G
+Cfb inn 0 1G
+X1 inp inn out vdd ib opamp
+CL out 0 5p
+.control
+ac dec 50 1 1g
+let gain_db = db(v(out))
+let ph = 180/pi*cph(v(out))
+wrdata bode.txt gain_db ph
+.endc
+.end

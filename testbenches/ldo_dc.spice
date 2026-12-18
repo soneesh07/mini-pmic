@@ -1,0 +1,43 @@
+* LDO DC test, ideal 0.9 V reference for now
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice CORNER
+.include opamp.spice
+.temp TEMP
+
+Vdd vdd 0 1.8
+Ib  vdd ib 8u
+Vref vref 0 0.9
+
+* error amp: inp = feedback, inn = reference
+X1 fb vref gate vdd ib opamp
+
+* pass PMOS (order is d g s b)
+XP vout gate vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=5 m=200
+
+* divider: 0.9 V at fb gives 1.5 V at vout
+R1 vout fb 60k
+R2 fb 0 90k
+
+Iload vout 0 1m
+
+.nodeset v(vout)=1.5 v(fb)=0.9
+
+.control
+* load regulation at 1.8 V: no load, then 10 mA
+alter Iload dc = 0
+op
+set v0 = $&v(vout)
+alter Iload dc = 10m
+op
+set v10 = $&v(vout)
+let loadreg = ($v0 - $v10)/10*1000
+echo "LDO CORNER TEMP noload=$v0 full=$v10 loadreg_mV_per_mA=$&loadreg"
+
+* line regulation and dropout at 10 mA
+dc Vdd 1.6 2.0 0.01
+meas dc v16 find v(vout) at=1.6
+meas dc v17 find v(vout) at=1.7
+meas dc v20 find v(vout) at=2.0
+let linereg = (v20 - v17)/0.3*1000
+echo "LDO CORNER TEMP vdd1.6=$&v16 vdd1.7=$&v17 vdd2.0=$&v20 linereg_mV_per_V=$&linereg"
+.endc
+.end

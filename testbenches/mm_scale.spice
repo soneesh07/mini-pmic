@@ -1,0 +1,36 @@
+* does mismatch shrink with m or with W?
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.param mc_mm_switch=1
+
+Vg   g  0 0.9
+Vd1a d1a 0 0.9
+Vd2a d2a 0 0.9
+Vd1b d1b 0 0.9
+Vd2b d2b 0 0.9
+Vd1c d1c 0 0.9
+Vd2c d2c 0 0.9
+
+* a: baseline, b: four copies, c: four times wider (order d g s b)
+XM1a d1a g 0 0 sky130_fd_pr__nfet_01v8 L=0.5 W=1 m=1
+XM2a d2a g 0 0 sky130_fd_pr__nfet_01v8 L=0.5 W=1 m=1
+XM1b d1b g 0 0 sky130_fd_pr__nfet_01v8 L=0.5 W=1 m=4
+XM2b d2b g 0 0 sky130_fd_pr__nfet_01v8 L=0.5 W=1 m=4
+XM1c d1c g 0 0 sky130_fd_pr__nfet_01v8 L=0.5 W=4 m=1
+XM2c d2c g 0 0 sky130_fd_pr__nfet_01v8 L=0.5 W=4 m=1
+
+.control
+let n = 0
+dowhile n < 100
+  op
+  let ia1 = -i(Vd1a)
+  let ia2 = -i(Vd2a)
+  let ib1 = -i(Vd1b)
+  let ib2 = -i(Vd2b)
+  let ic1 = -i(Vd1c)
+  let ic2 = -i(Vd2c)
+  echo "$&ia1 $&ia2 $&ib1 $&ib2 $&ic1 $&ic2" >> mm_scale.txt
+  reset
+  let n = n + 1
+end
+.endc
+.end

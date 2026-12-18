@@ -1,0 +1,23 @@
+* slew rate test, op-amp as unity gain buffer
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include opamp.spice
+
+Vdd vdd 0 1.8
+Ib  vdd ib 8u
+Vin inp 0 pulse(0.75 1.15 0.2u 1n 1n 1u 2u)
+
+X1 inp out out vdd ib opamp
+CL out 0 5p
+
+.control
+tran 1n 2.4u
+
+* 10% to 90% of the 0.4 V step
+meas tran tr trig v(out) val=0.79 rise=1 targ v(out) val=1.11 rise=1
+meas tran tf trig v(out) val=1.11 fall=1 targ v(out) val=0.79 fall=1
+let sr_rise = 0.32/tr/1e6
+let sr_fall = 0.32/tf/1e6
+print sr_rise sr_fall
+plot v(inp) v(out)
+.endc
+.end

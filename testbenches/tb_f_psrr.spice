@@ -1,0 +1,35 @@
+* LDO option F PSRR
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice CORNER
+.include amp1.spice
+.temp TEMP
+
+Vdd vdd 0 dc 1.8 ac 1
+Ib  vdd ib 8u
+Vref vref 0 0.9
+
+X1 vref fb gate vdd ib amp1
+XP vout gate vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=5 m=200
+R1 vout fb 60k
+R2 fb 0 90k
+
+Cout vout c1 1u
+Resr c1 0 0.5
+Iload vout 0 ILOAD
+
+.nodeset v(vout)=1.5 v(fb)=0.9
+
+.control
+op
+ac dec 20 10 10meg
+let g = db(v(vout))
+meas ac p10 find g at=10
+meas ac p1k find g at=1k
+meas ac p100k find g at=100k
+meas ac p1m find g at=1meg
+let a10 = -p10
+let a1k = -p1k
+let a100k = -p100k
+let a1m = -p1m
+echo "CORNER,TEMP,ILOAD,$&a10,$&a1k,$&a100k,$&a1m" >> f_psrr.csv
+.endc
+.end

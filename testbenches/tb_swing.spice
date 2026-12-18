@@ -1,0 +1,15 @@
+* output swing
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include opamp.spice
+Vdd vdd 0 1.8
+Ib  vdd ib 8u
+Vcm inp 0 0.75
+Vs  in 0 0.75
+R1  in inn 1meg
+R2  inn out 10meg
+X1 inp inn out vdd ib opamp
+.control
+dc Vs 0.55 0.95 0.0005
+wrdata swing.txt v(out) v(inn)
+.endc
+.end

@@ -1,0 +1,7 @@
+done: tt 27
+done: ss 125
+done: ss -40
+
+ss 125 : 0.45 V to 1.30 V
+ss -40 : 0.55 V to 1.15 V
+tt 27 : 0.45 V to 1.25 V

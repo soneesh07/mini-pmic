@@ -1,0 +1,41 @@
+* LDO loop gain, loop broken at the feedback node
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include opamp.spice
+.include ampnc.spice
+.include amp1.spice
+
+Vdd vdd 0 1.8
+Ib  vdd ib 8u
+Vref vref 0 0.9
+
+* L closes the loop at DC, C injects the AC signal
+Lfb fb fbx 1G
+Cin fbx src 1G
+Vin src 0 dc 0 ac 1
+
+AMPLINE
+XP vout gate vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=5 m=200
+R1 vout fb 60k
+R2 fb 0 90k
+
+COMPLINE
+Cout vout c1 COUT
+Resr c1 0 ESR
+Iload vout 0 ILOAD
+
+.nodeset v(vout)=1.5 v(fb)=0.9 v(fbx)=0.9
+
+.control
+op
+set vo = $&v(vout)
+ac dec 50 0.1 1g
+let t = -v(fb)
+let gain_db = db(t)
+let ph = 180/pi*cph(t)
+meas ac dcgain find gain_db at=0.1
+meas ac ugf when gain_db=0 cross=last
+meas ac ph_ugf find ph when gain_db=0 cross=last
+let pm = 180 + ph_ugf
+echo "NAME,ILOAD,$vo,$&dcgain,$&ugf,$&pm" >> ldo_ac.csv
+.endc
+.end

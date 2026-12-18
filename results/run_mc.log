@@ -1,0 +1,11 @@
+done: offset
+done: bandgap
+done: chain, load 0
+done: chain, load 10m
+MONTE CARLO (mismatch only, tt, 27 C)
+  op-amp offset              mean -0.300 mV, sigma 2.284 mV, min -5.637, max 5.039  (100 runs)
+  bandgap Vref               mean 1221.845 mV, sigma 25.589 mV, min 1163.940, max 1289.470  (100 runs)
+    Vref sigma / mean = 2.09 %
+  LDO Vout, no load          mean 1513.489 mV, sigma 29.172 mV, min 1412.130, max 1580.530  (100 runs)
+  LDO Vout, 10 mA            mean 1496.810 mV, sigma 29.290 mV, min 1434.410, max 1585.040  (100 runs)
+saved mc_hist.png

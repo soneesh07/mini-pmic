@@ -1,0 +1,43 @@
+* bandgap first pass, ideal resistors, R2 sweep
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include opamp.spice
+
+Vdd vdd 0 1.8
+Ib  vdd ib 8u
+
+* branch A: one PNP
+R2a ref a 49.5k
+XQ1 0 0 a sky130_fd_pr__pnp_05v5_W3p40L3p40
+
+* branch B: R1 and eight PNPs in parallel
+R2b ref b 49.5k
+R1  b   e 5.5k
+XQ2 0 0 e sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ3 0 0 e sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ4 0 0 e sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ5 0 0 e sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ6 0 0 e sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ7 0 0 e sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ8 0 0 e sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ9 0 0 e sky130_fd_pr__pnp_05v5_W3p40L3p40
+
+* op-amp: inp = a, inn = b
+X1 a b ref vdd ib opamp
+CL ref 0 5p
+
+* starting guess only, this does not test startup
+.nodeset v(ref)=1.2 v(a)=0.74 v(b)=0.74
+
+.control
+foreach r 46k 48k 49.5k 51k 53k
+  alter R2a = $r
+  alter R2b = $r
+  dc temp -40 125 5
+  meas dc vmax max v(ref)
+  meas dc vmin min v(ref)
+  meas dc vroom find v(ref) at=25
+  let ppm = (vmax - vmin)/(vroom*165)*1e6
+  echo "RESULT R2=$r vref=$&vroom ppm=$&ppm"
+end
+.endc
+.end

@@ -1,0 +1,14 @@
+run.spice
+run.log
+mc_run.log
+core.spice
+mc_base.spice
+chain_part.spice
+mc_*.txt
+var_*.txt
+curve_*.txt
+line_*.txt
+start_*.txt
+chain_*.txt
+load_*.txt
+drop_*.txt

@@ -1,0 +1,25 @@
+* op-amp variant AC test
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice CORNER
+.include opamp_var.spice
+.temp TEMP
+
+Vdd vdd 0 1.8
+Ib  vdd ib 8u
+Vin inp 0 dc VCM ac 1
+Lfb out inn 1G
+Cfb inn 0 1G
+X1 inp inn out vdd ib opamp
+CL out 0 5p
+
+.control
+op
+ac dec 50 1 1g
+let gain_db = db(v(out))
+let ph = 180/pi*cph(v(out))
+meas ac dcgain find gain_db at=1
+meas ac ugf when gain_db=0
+meas ac ph_ugf find ph when gain_db=0
+let pm = 180 + ph_ugf
+echo "AC CORNER TEMP VCM gain=$&dcgain ugf=$&ugf pm=$&pm"
+.endc
+.end

@@ -1,0 +1,25 @@
+* LDO option F transient
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice CORNER
+.include amp1.spice
+.temp TEMP
+
+VDDLINE
+Ib  vdd ib 8u
+Vref vref 0 0.9
+
+X1 vref fb gate vdd ib amp1
+XP vout gate vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=5 m=200
+R1 vout fb 60k
+R2 fb 0 90k
+
+Cout vout c1 1u
+Resr c1 0 0.5
+ILOADLINE
+
+.nodeset v(vout)=1.5 v(fb)=0.9
+
+.control
+tran 100n 400u
+wrdata OUTFILE v(vout)
+.endc
+.end
