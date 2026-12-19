@@ -20,6 +20,26 @@ flowchart LR
 
 Tools: SKY130 open PDK (open_pdks), ngspice 47, IIC-OSIC-TOOLS Docker image (also provides Xschem), Python and matplotlib for plots. Circuits are simulated from SPICE netlists.
 
+## Schematics
+
+Transistor-level diagrams drawn from the netlists (see `schematics/README.md`).
+
+**Two-stage op-amp (v3)**
+
+![Op-amp schematic](schematics/opamp.png)
+
+**Bandgap reference with startup circuit**
+
+![Bandgap schematic](schematics/bandgap.png)
+
+**LDO error amplifier (single stage)**
+
+![Error amplifier schematic](schematics/amp1.png)
+
+**LDO**
+
+![LDO schematic](schematics/ldo.png)
+
 ## Results
 
 Targets were set before simulation. "Typical" is TT, 27 C, 1.8 V. "Worst" is the worst value found over the corners and temperatures listed in the notes column.
@@ -94,7 +114,7 @@ Targets were set before simulation. "Typical" is TT, 27 C, 1.8 V. "Worst" is the
 - No-load output sits about 1 % above 1.5 V because of the single-stage error amplifier's gain.
 - LDO stability, PSRR and regulation were run at TT and SS corners. Dropout, the bandgap and the op-amp include FF.
 - Load transients used 1 us edges. A faster edge would give a larger dynamic droop.
-- No layout, DRC or LVS was done. Schematics are SPICE netlists in `netlists/`; Xschem schematics are not drawn yet.
+- No layout, DRC or LVS was done. The schematics in `schematics/` are diagrams drawn from the netlists, not Xschem files; the simulations ran from the SPICE netlists in `netlists/`.
 
 ## Repository layout
 
@@ -102,6 +122,7 @@ Targets were set before simulation. "Typical" is TT, 27 C, 1.8 V. "Worst" is the
 mini-pmic/
   README.md
   netlists/       op-amp, LDO error amp and bandgap netlists
+  schematics/     schematic diagrams (SVG and PNG) and the scripts that draw them
   testbenches/    ngspice decks used by the scripts
   scripts/        run_*.sh: sweeps, Monte Carlo, plots
   results/        plots (PNG), tables (CSV), logs
