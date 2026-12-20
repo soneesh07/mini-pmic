@@ -1,8 +1,8 @@
 * LDO loop gain, loop broken at the feedback node
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
-.include opamp.spice
+.include opamp_v2.spice
 .include ampnc.spice
-.include amp1.spice
+.include amp1_old.spice
 
 Vdd vdd 0 1.8
 Ib  vdd ib 8u

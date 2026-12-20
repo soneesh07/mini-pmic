@@ -1,25 +1,8 @@
 #!/bin/bash
-# op-amp input range, output swing and Bode plot (tt, 27 C)
+# op-amp output swing and Bode plot (tt, 27 C). Input range is measured by run_icmr.sh
 # run inside the tools terminal:  bash run_range.sh
 
-# 1) input range: unity gain buffer, sweep the input
-cat > tb_icmr.spice << 'EOF'
-* input common mode range
-.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
-.include opamp.spice
-Vdd vdd 0 1.8
-Ib  vdd ib 8u
-Vin inp 0 0.75
-X1 inp out out vdd ib opamp
-CL out 0 5p
-.control
-dc Vin 0 1.8 0.005
-wrdata icmr.txt v(out)
-.endc
-.end
-EOF
-
-# 2) output swing: inverting amplifier with gain of 10
+# 1) output swing: inverting amplifier with gain of 10
 cat > tb_swing.spice << 'EOF'
 * output swing
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
@@ -38,7 +21,7 @@ wrdata swing.txt v(out) v(inn)
 .end
 EOF
 
-# 3) Bode plot data
+# 2) Bode plot data
 cat > tb_bode.spice << 'EOF'
 * bode data
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
@@ -60,16 +43,10 @@ wrdata bode.txt gain_db ph
 EOF
 
 # remove old data so a failed run can't show old numbers
-rm -f icmr.txt swing.txt bode.txt
+rm -f swing.txt bode.txt
 
-ngspice -b tb_icmr.spice  > icmr.log 2>&1
 ngspice -b tb_swing.spice > swing.log 2>&1
 ngspice -b tb_bode.spice  > bode.log 2>&1
-
-# input range = where output follows input within 5 mV
-awk '{e = $2 - $1; if (e < 0) e = -e;
-      if (e < 0.005) { if (lo == "") lo = $1; hi = $1 } }
-     END { printf "input range : %.3f V to %.3f V\n", lo, hi }' icmr.txt
 
 # output swing = where the inverting input still stays at 0.75 V
 awk '{e = $4 - 0.75; if (e < 0) e = -e;

@@ -1,6 +1,6 @@
 * LDO DC test, ideal 0.9 V reference for now
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice CORNER
-.include opamp.spice
+.include opamp_v2.spice
 .temp TEMP
 
 Vdd vdd 0 1.8

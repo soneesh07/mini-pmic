@@ -1,12 +1,13 @@
 #!/bin/bash
+# HISTORICAL: compares LDO compensation options with the old op-amp v2 and the old amp1 sizes (written to amp1_old.spice, so the current amp1.spice is never touched).
 # LDO loop gain and phase margin: compare compensation options (tt, 27 C)
 # run inside the tools terminal:  bash run_ldo_ac.sh
 
 # error amp without its Miller cap
-sed -e 's/^\.subckt opamp /.subckt ampnc /' -e '/^Rz /d' -e '/^Cc /d' opamp.spice > ampnc.spice
+sed -e 's/^\.subckt opamp /.subckt ampnc /' -e '/^Rz /d' -e '/^Cc /d' opamp_v2.spice > ampnc.spice
 
 # single stage error amp (first stage only)
-cat > amp1.spice << 'EOF'
+cat > amp1_old.spice << 'EOF'
 .subckt amp1 inp inn out vdd ib
 XM1 n1   inn tail 0   sky130_fd_pr__nfet_01v8_lvt L=0.5 W=5 m=4
 XM2 out  inp tail 0   sky130_fd_pr__nfet_01v8_lvt L=0.5 W=5 m=4
@@ -20,9 +21,9 @@ EOF
 cat > tb_ldo_ac.spice << 'EOF'
 * LDO loop gain, loop broken at the feedback node
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
-.include opamp.spice
+.include opamp_v2.spice
 .include ampnc.spice
-.include amp1.spice
+.include amp1_old.spice
 
 Vdd vdd 0 1.8
 Ib  vdd ib 8u

@@ -1,4 +1,5 @@
 #!/bin/bash
+# HISTORICAL: written for op-amp v2 (kept in docs/opamp_v2.spice). It reads opamp_v2.spice, not the current opamp.spice.
 # op-amp variants, area scaled with fingers (nf): AC check and offset Monte Carlo
 # run inside the tools terminal:  bash run_variants.sh
 # needs opamp.spice in the same folder (it is not changed)
@@ -70,7 +71,7 @@ run_variant () {
 
   sed -e "/^XM1 /s/m=4/nf=$pair/" -e "/^XM2 /s/m=4/nf=$pair/" \
       -e "/^XM3 /s/m=1/nf=$mirror/" -e "/^XM4 /s/m=1/nf=$mirror/" \
-      -e "/^XM6 /s/m=10/nf=$second/" opamp.spice > opamp_var.spice
+      -e "/^XM6 /s/m=10/nf=$second/" opamp_v2.spice > opamp_var.spice
 
   echo "VARIANT $name using fingers (pair nf=$pair, mirror nf=$mirror, second stage nf=$second)"
 
