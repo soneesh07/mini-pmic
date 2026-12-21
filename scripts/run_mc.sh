@@ -70,8 +70,8 @@ Rb vr 0 90k
 Ib2 vdd ib2 8u
 X2 vr fb gate vdd ib2 amp1
 XP vout gate vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=5 m=200
-Rf1 vout fb 60k
-Rf2 fb 0 90k
+Rf1 vout fb 30k
+Rf2 fb 0 45k
 Iload vout 0 ILOAD
 .nodeset v(ref)=1.2 v(a)=0.7 v(b)=0.7 v(vr)=0.9 v(fb)=0.9 v(vout)=1.5
 .control

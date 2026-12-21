@@ -15,8 +15,8 @@ Vref vref 0 0.9
 
 X1 vref fb gate vdd ib amp1
 XP vout gate vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=5 m=200
-R1 vout fb 60k
-R2 fb 0 90k
+R1 vout fb 30k
+R2 fb 0 45k
 
 Cout vout c1 1u
 Resr c1 0 0.5
@@ -33,7 +33,7 @@ EOF
 
 rm -f load_*.txt line_*.txt
 
-for case in "tt 27" "ss -40" "ss 125"
+for case in "tt 27" "ss -40" "ss 125" "ff -40" "ff 125"
 do
   set -- $case
   corner=$1
@@ -62,7 +62,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-cases = [("tt", "27"), ("ss", "-40"), ("ss", "125")]
+cases = [("tt", "27"), ("ss", "-40"), ("ss", "125"), ("ff", "-40"), ("ff", "125")]
 
 def settle_time(t, v, t_start, v_final, band=0.005):
     # last time after t_start that vout is outside the band, relative to t_start

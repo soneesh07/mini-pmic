@@ -16,8 +16,8 @@ Ib2 vdd ib2 pwl(0 0 10u 8u)
 X2 vr fb gate vdd ib2 amp1
 
 XP vout gate vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=5 m=200
-Rf1 vout fb 60k
-Rf2 fb 0 90k
+Rf1 vout fb 30k
+Rf2 fb 0 45k
 
 Cout vout c1 1u
 Resr c1 0 0.5
@@ -33,7 +33,7 @@ EOF
 
 rm -f chain_*.txt
 
-for case in "tt 27" "ss -40" "ss 125"
+for case in "tt 27" "ss -40" "ss 125" "ff -40" "ff 125"
 do
   set -- $case
   corner=$1
@@ -62,7 +62,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-cases = [("tt", "27"), ("ss", "-40"), ("ss", "125")]
+cases = [("tt", "27"), ("ss", "-40"), ("ss", "125"), ("ff", "-40"), ("ff", "125")]
 
 print("FULL CHAIN POWER-UP (supply ramps 0 to 1.8 V in 10 us)")
 for c, T in cases:

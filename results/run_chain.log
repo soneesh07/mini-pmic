@@ -1,11 +1,17 @@
 done: tt 27
 done: ss -40
 done: ss 125
+done: ff -40
+done: ff 125
 FULL CHAIN POWER-UP (supply ramps 0 to 1.8 V in 10 us)
-  tt   27 C, load   0: vref 1.2196 V, vout 1.5169 V, peak 1.5169 V, reaches 99% at 21.2 us, ripple in last 50 us 0.21 mV
+  tt   27 C, load   0: vref 1.2196 V, vout 1.5159 V, peak 1.5159 V, reaches 99% at 21.1 us, ripple in last 50 us 0.10 mV
   tt   27 C, load 10m: vref 1.2196 V, vout 1.5013 V, peak 1.5013 V, reaches 99% at 21.7 us, ripple in last 50 us 0.00 mV
-  ss  -40 C, load   0: vref 1.2183 V, vout 1.5108 V, peak 1.5108 V, reaches 99% at 26.8 us, ripple in last 50 us 0.12 mV
+  ss  -40 C, load   0: vref 1.2183 V, vout 1.5100 V, peak 1.5100 V, reaches 99% at 26.7 us, ripple in last 50 us 0.04 mV
   ss  -40 C, load 10m: vref 1.2183 V, vout 1.4979 V, peak 1.4979 V, reaches 99% at 29.4 us, ripple in last 50 us 0.00 mV
-  ss  125 C, load   0: vref 1.2227 V, vout 1.5237 V, peak 1.5237 V, reaches 99% at 24.6 us, ripple in last 50 us 0.28 mV
+  ss  125 C, load   0: vref 1.2227 V, vout 1.5227 V, peak 1.5227 V, reaches 99% at 24.3 us, ripple in last 50 us 0.15 mV
   ss  125 C, load 10m: vref 1.2227 V, vout 1.5041 V, peak 1.5041 V, reaches 99% at 25.3 us, ripple in last 50 us 0.00 mV
+  ff  -40 C, load   0: vref 1.2130 V, vout 1.5070 V, peak 1.5070 V, reaches 99% at 18.4 us, ripple in last 50 us 0.06 mV
+  ff  -40 C, load 10m: vref 1.2130 V, vout 1.4947 V, peak 1.4947 V, reaches 99% at 18.7 us, ripple in last 50 us 0.00 mV
+  ff  125 C, load   0: vref 1.2108 V, vout 1.5151 V, peak 1.5151 V, reaches 99% at 21.2 us, ripple in last 50 us 0.61 mV
+  ff  125 C, load 10m: vref 1.2108 V, vout 1.4919 V, peak 1.4919 V, reaches 99% at 18.2 us, ripple in last 50 us 0.00 mV
 saved chain_powerup.png

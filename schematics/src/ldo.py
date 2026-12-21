@@ -51,12 +51,12 @@ with schemdraw.Drawing(show=False) as d:
     FX = 14.5
     dot(d, (FX, 7.0))
     d.add(elm.Resistor().at((FX, 7.0)).to((FX, 5.3)))
-    text(d, (FX + 0.5, 6.15), "Rf1 60k", 8, 'left')
+    text(d, (FX + 0.5, 6.15), "Rf1 30k", 8, 'left')
     wire(d, (FX, 5.3), (FX, 4.4))
     dot(d, (FX, 4.4))
     text(d, (FX + 0.4, 4.75), "fb 0.9 V", 8, 'left')
     d.add(elm.Resistor().at((FX, 4.4)).to((FX, 2.7)))
-    text(d, (FX + 0.5, 3.55), "Rf2 90k", 8, 'left')
+    text(d, (FX + 0.5, 3.55), "Rf2 45k", 8, 'left')
     gnd(d, (FX, 2.7))
     wire(d, (FX, 4.4), (3.0, 4.4), (3.0, 5.38), (4.0, 5.38))
 

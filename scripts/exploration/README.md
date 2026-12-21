@@ -14,6 +14,7 @@ Earlier experiments that led to the final design. They are kept as a record of h
 | `run_variants_w.sh` | Historical | Area scaling with total width (the version that worked, now op-amp v3) |
 | `run_ldo_ac.sh` | Historical | Six LDO compensation options with the old two-stage op-amp. Result: only the single-stage amp was stable |
 | `run_ldo_dc.sh` | Historical | LDO DC test with the two-stage amp (unstable option) |
+| `run_leak_test.sh` | Record of the fix decision | Tests fixes for the LDO no-load leakage at fast-hot (smaller divider, bleeder, longer pass channel). The 30k / 45k divider was chosen |
 
 The historical scripts read `opamp_v2.spice` and `amp1_old.spice` (copies of the earlier designs in `docs/`),
 so they never touch the current `opamp.spice` and `amp1.spice`.

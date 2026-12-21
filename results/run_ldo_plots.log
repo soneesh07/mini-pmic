@@ -1,0 +1,11 @@
+done: tt 27
+done: ss -40
+done: ss 125
+done: ff -40
+done: ff 125
+PHASE MARGIN: lowest 68.8 deg at ss 125 C, 10m A, ESR 0.1 ohm
+PSRR (dB) at 10 Hz, 1 kHz, 100 kHz, 1 MHz: lowest over the five corners
+  no load  29.9  46.1  83.5  94.7
+  1 mA     52.0  52.0  58.9  63.6
+  10 mA    42.5  42.5  43.1  45.1
+saved ldo_pm_vs_load.png, ldo_psrr.png

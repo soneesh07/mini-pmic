@@ -1,12 +1,18 @@
 done: tt 27
 done: ss -40
 done: ss 125
+done: ff -40
+done: ff 125
 LOAD STEP 0 -> 10 mA (settling band 5 mV)
-  tt   27 C: before 1.5163 V, droop 16.2 mV, settle 1.2 us, overshoot on release -1.4 mV
-  ss  -40 C: before 1.5115 V, droop 13.1 mV, settle 0.8 us, overshoot on release -0.7 mV
-  ss  125 C: before 1.5195 V, droop 20.5 mV, settle 1.6 us, overshoot on release -1.9 mV
+  tt   27 C: before 1.5149 V, droop 14.7 mV, settle 1.0 us, overshoot on release -0.6 mV
+  ss  -40 C: before 1.5105 V, droop 12.1 mV, settle 0.7 us, overshoot on release -0.2 mV
+  ss  125 C: before 1.5178 V, droop 18.8 mV, settle 1.4 us, overshoot on release -0.9 mV
+  ff  -40 C: before 1.5140 V, droop 12.4 mV, settle 0.7 us, overshoot on release -0.4 mV
+  ff  125 C: before 1.5303 V, droop 28.9 mV, settle 2.5 us, overshoot on release -7.6 mV
 LINE STEP 1.7 -> 2.0 V (10 mA load)
   tt   27 C: before 1.4993 V, peak deviation 1.7 mV, settled shift 1.7 mV, settle 0.0 us
-  ss  -40 C: before 1.4972 V, peak deviation 2.2 mV, settled shift 2.2 mV, settle 0.0 us
-  ss  125 C: before 1.4977 V, peak deviation 2.4 mV, settled shift 2.4 mV, settle 0.0 us
+  ss  -40 C: before 1.4971 V, peak deviation 2.2 mV, settled shift 2.2 mV, settle 0.0 us
+  ss  125 C: before 1.4976 V, peak deviation 2.4 mV, settled shift 2.4 mV, settle 0.0 us
+  ff  -40 C: before 1.5009 V, peak deviation 1.6 mV, settled shift 1.6 mV, settle 0.0 us
+  ff  125 C: before 1.5002 V, peak deviation 2.3 mV, settled shift 2.3 mV, settle 0.0 us
 saved ldo_tran_load.png, ldo_tran_line.png

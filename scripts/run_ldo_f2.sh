@@ -19,8 +19,8 @@ Vin src 0 dc 0 ac 1
 
 X1 vref fbx gate vdd ib amp1
 XP vout gate vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=5 m=200
-R1 vout fb 60k
-R2 fb 0 90k
+R1 vout fb 30k
+R2 fb 0 45k
 
 Cout vout c1 1u
 Resr c1 0 ESR
@@ -55,8 +55,8 @@ Vref vref 0 0.9
 
 X1 vref fb gate vdd ib amp1
 XP vout gate vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=5 m=200
-R1 vout fb 60k
-R2 fb 0 90k
+R1 vout fb 30k
+R2 fb 0 45k
 
 Cout vout c1 1u
 Resr c1 0 0.5
@@ -84,7 +84,7 @@ EOF
 echo "corner,temp,load,esr,gain_db,ugf,pm" > f_stab.csv
 echo "corner,temp,load,psrr_10Hz,psrr_1kHz,psrr_100kHz,psrr_1MHz" > f_psrr.csv
 
-for case in "tt 27" "ss -40" "ss 125"
+for case in "tt 27" "ss -40" "ss 125" "ff -40" "ff 125"
 do
   set -- $case
   for load in 0 1m 10m

@@ -1,0 +1,19 @@
+=== op-amp v3, typical (tt, 27 C) ===
+dcgain              =  7.10484e+01
+idd = 1.037483e-04
+pm = 6.999470e+01
+ugf                 =  1.77352e+07
+sr_rise = 9.603764e+00
+sr_fall = 8.556429e+00
+
+=== op-amp v3, output swing and Bode plot ===
+output swing: 0.001 V to 1.787 V
+saved bode.png
+
+=== LDO dropout at 10 mA ===
+dropout = supply minus output where Vout has fallen 30 mV (2%) below its 1.8 V value
+  tt   27 C: Vout(1.8 V) = 1.5001 V, drops 30 mV at supply 1.558 V, dropout 88 mV
+  ss  -40 C: Vout(1.8 V) = 1.4983 V, drops 30 mV at supply 1.599 V, dropout 130 mV
+  ss  125 C: Vout(1.8 V) = 1.4990 V, drops 30 mV at supply 1.568 V, dropout 99 mV
+  ff  -40 C: Vout(1.8 V) = 1.5015 V, drops 30 mV at supply 1.546 V, dropout 74 mV
+  ff  125 C: Vout(1.8 V) = 1.5014 V, drops 30 mV at supply 1.541 V, dropout 69 mV
