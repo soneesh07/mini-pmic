@@ -1,0 +1,9 @@
+* Mini PMIC top level: bandgap, divider to 0.9 V, LDO
+* ports: vdd, ib (op-amp bias in), ib2 (LDO error amp bias in), vout (1.5 V), vref (bandgap output)
+* needs: opamp.spice, amp1.spice, bandgap.spice, ldo.spice
+.subckt pmic vdd ib ib2 vout vref
+Xbg  vdd ib vref bandgap
+Rt   vref vr 31.86k
+Rb   vr 0 90k
+Xldo vdd ib2 vr vout ldo
+.ends

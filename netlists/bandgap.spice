@@ -1,0 +1,26 @@
+* Bandgap reference with startup circuit
+* ports: vdd, ib (op-amp bias current in), ref (output)
+* needs: opamp.spice (subcircuit opamp)
+.subckt bandgap vdd ib ref
+* branch A: one PNP
+R2a ref a 48.7k
+XQ1 0 0 a sky130_fd_pr__pnp_05v5_W3p40L3p40
+* branch B: R1 in series with eight PNPs in parallel
+R2b ref b 48.7k
+R1  b   e 5.5k
+XQ2 0 0 e sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ3 0 0 e sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ4 0 0 e sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ5 0 0 e sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ6 0 0 e sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ7 0 0 e sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ8 0 0 e sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ9 0 0 e sky130_fd_pr__pnp_05v5_W3p40L3p40
+* amplifier: inp = a, inn = b
+X1 a b ref vdd ib opamp
+CL ref 0 5p
+* startup: inverter senses ref, XS3 injects current into node a while ref is low
+XS1 det ref vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=5
+XS2 det ref 0   0   sky130_fd_pr__nfet_01v8 L=4   W=1
+XS3 vdd det a   0   sky130_fd_pr__nfet_01v8 L=4   W=1
+.ends

@@ -1,15 +1,15 @@
 # Schematics
 
-Transistor-level diagrams of the three blocks, drawn from the SPICE netlists in `../netlists/`.
+Transistor-level diagrams of the blocks, drawn from the SPICE netlists in `../netlists/`.
 They are **diagrams**, not Xschem files: the simulations in this repository ran from the netlists, and
 every connection, device size and value in these drawings was taken from them.
 
 | File | Block | Netlist |
 |---|---|---|
 | `opamp.svg` / `.png` | Two-stage Miller-compensated op-amp (v3) | `netlists/opamp.spice` |
-| `bandgap.svg` / `.png` | PNP bandgap reference with startup circuit | `netlists/bg_start.spice` |
+| `bandgap.svg` / `.png` | PNP bandgap reference with startup circuit | `netlists/bandgap.spice` |
 | `amp1.svg` / `.png` | Single-stage LDO error amplifier | `netlists/amp1.spice` |
-| `ldo.svg` / `.png` | LDO: divider, error amp, pass device, feedback, output capacitor | `scripts/run_chain.sh` (LDO part) |
+| `ldo.svg` / `.png` | LDO: divider from the bandgap, error amp, pass device, feedback divider (30k / 45k), output capacitor | `netlists/ldo.spice`, `netlists/pmic.spice` |
 
 Device sizes are total width / length in um. Where a multiplier is shown (for example `x4`), it is the
 `m` value in the netlist. The wide matched devices use fingers of 5 um (`nf`) so that mismatch averages.

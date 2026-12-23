@@ -1,0 +1,10 @@
+* LDO: single-stage error amplifier, PMOS pass device, feedback divider
+* ports: vdd, ib (error amp bias current in), vr (reference input, 0.9 V), vout
+* the output capacitor (1 uF with 0.1 to 2 ohm ESR) is outside this subcircuit
+* needs: amp1.spice (subcircuit amp1)
+.subckt ldo vdd ib vr vout
+X2 vr fb gate vdd ib amp1
+XP vout gate vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=5 m=200
+Rf1 vout fb 30k
+Rf2 fb 0 45k
+.ends
