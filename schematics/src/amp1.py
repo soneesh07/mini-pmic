@@ -54,5 +54,5 @@ with schemdraw.Drawing(show=False) as d:
 
     text(d, (4.0, 11.0), "LDO error amplifier (amp1): single stage, NMOS low-Vth input pair", 12)
     text(d, (4.0, 0.2), "Output = drain of M2.  vr rising pulls out down, which turns the PMOS pass device on harder.  M1, M2: nfet_01v8_lvt.", 8)
-    d.save("amp1.svg")
-    d.save("amp1.png", dpi=150)
+    d.save("amp1.svg", transparent=False)
+    d.save("amp1.png", dpi=150, transparent=False)

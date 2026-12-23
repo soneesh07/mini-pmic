@@ -97,5 +97,5 @@ with schemdraw.Drawing(show=False) as d:
     text(d, (8.5, 14.6), "Bandgap reference with startup circuit", 12)
     text(d, (8.5, 14.1), "Vref = Vbe(Q1) + (R2/R1) * Vt ln(8).  R2 = R2a = R2b.  Op-amp inputs: b to '-', a to '+'.", 8)
     text(d, (8.5, 0.6), "PNP: sky130_fd_pr__pnp_05v5_W3p40L3p40 (base and collector grounded).  Q2 is eight devices in parallel.", 8)
-    d.save("bandgap.svg")
-    d.save("bandgap.png", dpi=150)
+    d.save("bandgap.svg", transparent=False)
+    d.save("bandgap.png", dpi=150, transparent=False)

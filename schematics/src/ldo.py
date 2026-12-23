@@ -81,5 +81,5 @@ with schemdraw.Drawing(show=False) as d:
     text(d, (9.0, 13.5), "LDO: 1.5 V output from the bandgap reference", 12)
     text(d, (9.0, 13.0), "Vout = Vr * (1 + Rf1/Rf2) = 0.9 V * 1.667 = 1.5 V.  Pass device is 200 fingers of 5 um (1000 um total), L = 0.15 um.", 8)
     text(d, (9.0, 1.0), "amp1: NMOS low-Vth pair (W = 80 um), PMOS mirror load, tail current source.  The gate of the vr-side input transistor is the output, so vr is the '-' input here.", 7)
-    d.save("ldo.svg")
-    d.save("ldo.png", dpi=150)
+    d.save("ldo.svg", transparent=False)
+    d.save("ldo.png", dpi=150, transparent=False)

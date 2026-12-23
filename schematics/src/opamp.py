@@ -80,5 +80,5 @@ with schemdraw.Drawing(show=False) as d:
 
     text(d, (6.0, 11.0), "Two-stage Miller-compensated op-amp (v3)", 12)
     text(d, (6.0, 0.2), "NMOS bulk to GND, PMOS bulk to VDD.  M1, M2: sky130_fd_pr__nfet_01v8_lvt.  Others: nfet_01v8 / pfet_01v8.", 8)
-    d.save("opamp.svg")
-    d.save("opamp.png", dpi=150)
+    d.save("opamp.svg", transparent=False)
+    d.save("opamp.png", dpi=150, transparent=False)
